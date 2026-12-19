@@ -276,30 +276,18 @@ PlasmoidItem {
             }
         }
 
-        // Horizontal layout (horizontal bars, stacked):
-        ColumnLayout {
+        GridLayout {
             anchors.centerIn: parent
-            width: parent.width - compact.margin * 2
-            spacing: compact.barGap
-            visible: !compact.isVerticalLayout
+            columns: compact.isVerticalLayout ? 4 : 1
+            rowSpacing: compact.barGap
+            columnSpacing: compact.barGap
+            width: compact.isVerticalLayout ? implicitWidth : Math.max(0, parent.width - compact.margin * 2)
+            height: compact.isVerticalLayout ? Math.max(0, parent.height - compact.margin * 2) : implicitHeight
 
-            CompactBar { ratio: root.cpuPercent / 100; barColor: root.cpuColor; verticalFill: false; animEnabled: !compact.isVerticalLayout }
-            CompactBar { ratio: root.gpuPercent / 100; barColor: root.gpuColor; verticalFill: false; animEnabled: !compact.isVerticalLayout }
-            CompactBar { ratio: root.maxDownloadMbps > 0 ? root.downloadMbps / root.maxDownloadMbps : 0; barColor: root.downloadColor; verticalFill: false; animEnabled: !compact.isVerticalLayout }
-            CompactBar { ratio: root.maxUploadMbps > 0 ? root.uploadMbps / root.maxUploadMbps : 0; barColor: root.uploadColor; verticalFill: false; animEnabled: !compact.isVerticalLayout }
-        }
-
-        // Vertical layout (vertical bars, side-by-side):
-        RowLayout {
-            anchors.centerIn: parent
-            height: parent.height - compact.margin * 2
-            spacing: compact.barGap
-            visible: compact.isVerticalLayout
-
-            CompactBar { ratio: root.cpuPercent / 100; barColor: root.cpuColor; verticalFill: true; animEnabled: compact.isVerticalLayout }
-            CompactBar { ratio: root.gpuPercent / 100; barColor: root.gpuColor; verticalFill: true; animEnabled: compact.isVerticalLayout }
-            CompactBar { ratio: root.maxDownloadMbps > 0 ? root.downloadMbps / root.maxDownloadMbps : 0; barColor: root.downloadColor; verticalFill: true; animEnabled: compact.isVerticalLayout }
-            CompactBar { ratio: root.maxUploadMbps > 0 ? root.uploadMbps / root.maxUploadMbps : 0; barColor: root.uploadColor; verticalFill: true; animEnabled: compact.isVerticalLayout }
+            CompactBar { ratio: root.cpuPercent / 100; barColor: root.cpuColor; verticalFill: compact.isVerticalLayout; animEnabled: compact.visible }
+            CompactBar { ratio: root.gpuPercent / 100; barColor: root.gpuColor; verticalFill: compact.isVerticalLayout; animEnabled: compact.visible }
+            CompactBar { ratio: root.maxDownloadMbps > 0 ? root.downloadMbps / root.maxDownloadMbps : 0; barColor: root.downloadColor; verticalFill: compact.isVerticalLayout; animEnabled: compact.visible }
+            CompactBar { ratio: root.maxUploadMbps > 0 ? root.uploadMbps / root.maxUploadMbps : 0; barColor: root.uploadColor; verticalFill: compact.isVerticalLayout; animEnabled: compact.visible }
         }
     }
 }

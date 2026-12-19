@@ -3,22 +3,39 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCM
 
-Kirigami.FormLayout {
+KCM.SimpleKCM {
     id: page
 
     property alias cfg_cpuColor: cpuSwatch.color
+    property color cfg_cpuColorDefault
     property alias cfg_gpuColor: gpuSwatch.color
+    property color cfg_gpuColorDefault
     property alias cfg_downloadColor: downloadSwatch.color
+    property color cfg_downloadColorDefault
     property alias cfg_uploadColor: uploadSwatch.color
+    property color cfg_uploadColorDefault
     property alias cfg_trackColor: trackSwatch.color
+    property color cfg_trackColorDefault
     property alias cfg_updateInterval: intervalSpin.value
+    property int cfg_updateIntervalDefault
     property alias cfg_barLength: barLengthSpin.value
+    property int cfg_barLengthDefault
     property alias cfg_barThickness: barThicknessSpin.value
+    property int cfg_barThicknessDefault
     property alias cfg_maxDownloadMbps: maxDownloadSpin.value
+    property int cfg_maxDownloadMbpsDefault
     property alias cfg_maxUploadMbps: maxUploadSpin.value
+    property int cfg_maxUploadMbpsDefault
     property alias cfg_networkInterface: interfaceField.text
+    property string cfg_networkInterfaceDefault
     property alias cfg_displayOrientation: orientationCombo.currentIndex
+    property int cfg_displayOrientationDefault
+    property int cfg_popupWidth
+    property int cfg_popupWidthDefault
+    property int cfg_popupHeight
+    property int cfg_popupHeightDefault
 
     component ColorRow: RowLayout {
         id: colorRow
@@ -53,6 +70,7 @@ Kirigami.FormLayout {
         }
     }
 
+    Kirigami.FormLayout {
     ColorRow {
         id: cpuSwatch
         Kirigami.FormData.label: i18n("CPU used color:")
@@ -144,5 +162,6 @@ Kirigami.FormLayout {
             { text: i18n("Always Horizontal"), value: 1 },
             { text: i18n("Always Vertical"), value: 2 }
         ]
+    }
     }
 }
